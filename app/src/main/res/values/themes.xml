@@ -1,0 +1,10 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!--
+      The screens use fixed light colors (white cards, dark text), so the app uses the
+      light Material 3 theme in both day and night mode. The old DayNight parent made
+      cards dark in night mode while their text stayed dark, which made them unreadable.
+    -->
+    <style name="Base.Theme.GeoTag" parent="Theme.Material3.Light.NoActionBar" />
+
+    <style name="Theme.GeoTag" parent="Base.Theme.GeoTag" />
+</resources>
