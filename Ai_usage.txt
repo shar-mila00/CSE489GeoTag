@@ -1,31 +1,27 @@
-AI Usage Specification & Justification
-=======================================
-
 Project: GeoTag (Smart Geo-Tagged Landmarks)
-Course: CSE 489 - Mobile Application Development
+Course: CSE 489: Mobile Application Development
 
 1. Overview of AI Assistance
-----------------------------
+
 AI tools were utilized during the development of this project for:
 - Initial project template setup and bug diagnostics.
-- Designing architecture following Android single-source-of-truth recommendations (Room DB + Repository + WorkManager).
+- Designing architecture following Android single-source-of-truth recommendations.
 - Assisting in writing Kotlin data models, Room DAOs, and WorkManager Workers.
-- Creating clean UI layouts with Material Design components and OpenStreetMap (osmdroid) integration.
 
 2. Specific Areas of AI Contributions
---------------------------------------
-- WorkManager & Background Sync: Assisted in structuring `VisitWorker` to handle polling of asynchronous job status (`get_job_status`) and draining the offline visit queue (`VisitQueueDao`).
+
+- WorkManager & Background Sync: Assisted in structuring `VisitWorker` to handle polling of asynchronous job status ('get_job_status') and draining the offline visit queue (`VisitQueueDao`).
 - Repository Pattern: Formulated `LandmarkRepository` for fallback to Room cache during offline network unavailability.
 - Retrofit & Multipart: Configured `@Multipart` form data parameters for landmark creation with image upload.
-- OpenStreetMap (osmdroid): Configured osmdroid MapView and color-coded score markers.
+- MapTiler : Configured for MapView and color-coded score markers.
 
 3. Verification & Code Ownership
---------------------------------
+
 All AI-generated code snippets were reviewed, compiled, debugged, and integrated into the native Android application architecture. All API endpoints and Room database persistence patterns have been verified against the CSE 489 Lab Exam v5 specifications.
 
-4. Debugging / review session (Claude, Dec 2026)
-------------------------------------------------
-Claude was used to diagnose the launch crash (Room's annotationProcessor does not generate
+4. Debugging / review session
+
+Gemini was used to diagnose the launch crash (Room's annotationProcessor does not generate
 code for Kotlin, so AppDatabase_Impl was missing; replaced by KSP) and to review the project
 against the exam PDF and API reference. Changes made with its help: real GPS permission/lookup
 for visits and Add Landmark, WorkManager polling and offline queue rework (queued/pending/done/
